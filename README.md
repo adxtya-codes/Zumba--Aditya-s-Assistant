@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zumba - Personal AI Assistant
 
-## Getting Started
+Zumba is an interactive, voice-enabled personal AI assistant built by Aditya. It features an 8-bit retro aesthetic, real-time voice recognition, and conversational AI responses powered by Groq and Azure Cognitive Services.
 
-First, run the development server:
+## ✨ Features
+
+- **Voice Interaction:** Speak directly to Zumba using your microphone (Hold Space or click the Record button).
+- **Real-time AI Responses:** Powered by the Groq SDK for fast, intelligent conversational responses.
+- **Text-to-Speech:** Zumba speaks back to you using Microsoft Cognitive Services Speech SDK.
+- **Retro Aesthetic:** 8-bit visual style with dynamic character animations that react to your mouse movements and speaking states.
+- **Responsive Animations:** The on-screen character animates (using WebM video) when speaking and returns to an idle sprite when quiet.
+
+## 🚀 Technologies Used
+
+- **Framework:** [Next.js](https://nextjs.org/) (React)
+- **AI Model / LLM:** [Groq SDK](https://groq.com/)
+- **Speech Services:** Microsoft Cognitive Services Speech SDK (Speech-to-Text & Text-to-Speech)
+- **Styling:** Custom CSS with a retro, pixel-art gaming theme
+
+## 🛠️ Getting Started
+
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+You will need to configure your environment variables for the APIs. Create a `.env.local` file in the root of the project:
+
+```env
+# Groq API Key
+GROQ_API_KEY=your_groq_api_key
+
+# Azure Cognitive Services
+AZURE_SPEECH_KEY=your_azure_speech_key
+AZURE_SPEECH_REGION=your_azure_region
+```
+
+### Running the Development Server
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see Zumba in action!
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## ⚙️ How it Works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Audio Input:** The user clicks "Hold" or presses the Spacebar to trigger the microphone.
+2. **Speech Recognition:** Azure Cognitive Services transcribes the user's speech to text.
+3. **AI Processing:** The text is sent to a Next.js API route (`/api/chat`), which interfaces with the Groq API to generate a contextual response.
+4. **Speech Synthesis:** The response text is sent back to Azure to generate a text-to-speech audio file.
+5. **Playback & Animation:** The audio is sent back to the client and played. The Zumba character animation dynamically switches to a "speaking" video loop while the audio is playing.
 
-## Learn More
+## 🔗 Live Site
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**[Visit Aditya's Site](https://adxtya.vercel.app/)**
